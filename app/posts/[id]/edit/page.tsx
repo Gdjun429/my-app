@@ -2,7 +2,7 @@
 
 import { useParams, useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
-import { createClient } from "@/lib/supabase/client";
+import { supabase } from "@/lib/supabaseClient";
 
 type Post = {
   id: string;
@@ -24,7 +24,8 @@ const CATEGORY_OPTIONS = [
 const CAMPUS_OPTIONS = ["东区", "西区", "中区", "北区", "南区", "高新区"];
 
 export default function EditPostPage() {
-  const [supabase] = useState(() => createClient());
+  // 不用 useState 了，直接用 supabase
+// const [supabase] = useState(() => createClient());
   const params = useParams<{ id: string }>();
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(true);

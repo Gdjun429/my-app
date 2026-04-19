@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Navbar from "./components/Navbar";
 
 export default function Home() {
   const featureCards = [
@@ -25,50 +26,7 @@ export default function Home() {
   return (
     <div className="min-h-full bg-slate-50 text-slate-900">
       <main className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <nav className="rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm sm:px-6">
-          <ul className="flex flex-wrap items-center gap-2 text-sm sm:gap-3">
-            <li>
-              <Link
-                href="/"
-                className="inline-flex rounded-md px-3 py-1.5 font-medium text-slate-700 transition-colors hover:bg-slate-100"
-              >
-                首页
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/browse"
-                className="inline-flex rounded-md px-3 py-1.5 font-medium text-slate-700 transition-colors hover:bg-slate-100"
-              >
-                浏览信息
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/post/new"
-                className="inline-flex rounded-md px-3 py-1.5 font-medium text-slate-700 transition-colors hover:bg-slate-100"
-              >
-                发布信息
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/me"
-                className="inline-flex rounded-md px-3 py-1.5 font-medium text-slate-700 transition-colors hover:bg-slate-100"
-              >
-                我的
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/admin"
-                className="inline-flex rounded-md px-3 py-1.5 font-medium text-slate-700 transition-colors hover:bg-slate-100"
-              >
-                管理后台
-              </Link>
-            </li>
-          </ul>
-        </nav>
+        <Navbar />
 
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
           <div className="mx-auto max-w-3xl text-center">

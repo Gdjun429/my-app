@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { FormEvent, useState } from "react";
-import { createClient } from "@/lib/supabase/client";
+import { supabase } from '../../lib/supabaseClient'
 
 const USTC_EMAIL_DOMAINS = ["@mail.ustc.edu.cn", "@ustc.edu.cn"];
 
@@ -12,7 +12,7 @@ function isUstcEmail(email: string) {
 }
 
 export default function ForgotPasswordPage() {
-  const supabase = createClient();
+  
   const [email, setEmail] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");

@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { createClient } from "@/lib/supabase/client";
+import { supabase } from '../../lib/supabaseClient'
+import Navbar from "../components/Navbar";
 
 type Post = {
   id: string;
@@ -28,7 +29,7 @@ function excerpt(text: string, maxLength = 110) {
 }
 
 export default function MePage() {
-  const [supabase] = useState(() => createClient());
+  
   const router = useRouter();
   const actions = ["我发布的", "我收藏的", "通知消息"];
   const [email, setEmail] = useState("");
@@ -133,6 +134,8 @@ export default function MePage() {
   return (
     <div className="min-h-full bg-slate-50 text-slate-900">
       <main className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <Navbar />
+
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
           <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
             我的
